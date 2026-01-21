@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="JS/axios.min.js"></script>
+    <title>SORA | SOCIAL MEDIA</title>
+    <style>
+        body{
+            background-color: rgb(238, 238, 238);
+        }
+        #login-div,#logout-div {
+        display: none !important;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- this is login modal -->
+     <div class="modal fade" id="loginmodal" tabindex="-1" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="username-inp" value="" placeholder="Username">
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control" id="password-inp" value="" placeholder="Password">
+                </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-outline-success" onclick="LoginUser()">Login</button>
+            </div>
+            </div>
+        </div>
+    </div>
+    <!-- //this is login modal// -->
+
+    <!-- this is register modal -->
+     <div class="modal fade" id="registermodal" tabindex="-1" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Register A New User</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                    
+                    <input type="text" class="form-control" id="register-name-inp" placeholder="Name" >
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="register-username-inp" placeholder="Username" >
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control" id="register-password-inp" placeholder="Password">
+                </div>
+                <div class="mb-3">
+                    <input type="file" class="form-control" id="register-image-inp" placeholder="image" >
+                </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-outline-success" onclick="RegisterUser()">Register</button>
+            </div>
+            </div>
+        </div>
+    </div>
+    <!-- //this is register modal// -->
+     <!-- this is alert box -->
+        <div id="success-alert" class="show fade" style="width:20%;position:fixed;bottom:0px;right:40px;z-index: 2000"></div>
+     <!-- //this is alert box// -->
+      <!-- this is create post modal -->
+     <div class="modal fade" id="create-post-modal" tabindex="-1" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="post-modal-title">Create A New Post</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                    
+                    <input type="text" class="form-control" id="post-title-inp" placeholder="Title" >
+                    <input type="hidden" name="" id="post-id-inp">
+                </div>
+                <div class="mb-3">
+                    <textarea name="" id="post-body-inp" class="form-control w-100" placeholder="body..."></textarea>
+                </div>
+                <div class="mb-3">
+                    
+                    <input type="file" class="form-control" id="post-image-inp" placeholder="image" >
+                </div>
+                
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="create-post" class="btn btn-outline-success" onclick="CreateNewPost()">Create</button>
+            </div>
+            </div>
+        </div>
+    </div>
+    <!-- //this is create post modal// -->
+
+    <!-- this is delete post modal -->
+     <div class="modal fade" id="delete-post-modal" tabindex="-1" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Are you sure you want to delete your post? <span id="delete-post-name"></span> </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <input type="hidden" id="delete-post-id-inp" value="">
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" onclick="ConfirmPostDelete()">Delete</button>
+            </div>
+            </div>
+        </div>
+    </div>
+    <!-- //this is delete post modal// -->
+     <!-- this is add post-->
+      <div id="add-post" style="position: fixed; bottom: 20px;right: 50px;visibility: hidden;cursor:pointer" onclick="addBtnClicked()">
+        
+           <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-plus-square-dotted" viewBox="0 0 16 16">
+                <path d="M2.5 0q-.25 0-.487.048l.194.98A1.5 1.5 0 0 1 2.5 1h.458V0zm2.292 0h-.917v1h.917zm1.833 0h-.917v1h.917zm1.833 0h-.916v1h.916zm1.834 0h-.917v1h.917zm1.833 0h-.917v1h.917zM13.5 0h-.458v1h.458q.151 0 .293.029l.194-.981A2.5 2.5 0 0 0 13.5 0m2.079 1.11a2.5 2.5 0 0 0-.69-.689l-.556.831q.248.167.415.415l.83-.556zM1.11.421a2.5 2.5 0 0 0-.689.69l.831.556c.11-.164.251-.305.415-.415zM16 2.5q0-.25-.048-.487l-.98.194q.027.141.028.293v.458h1zM.048 2.013A2.5 2.5 0 0 0 0 2.5v.458h1V2.5q0-.151.029-.293zM0 3.875v.917h1v-.917zm16 .917v-.917h-1v.917zM0 5.708v.917h1v-.917zm16 .917v-.917h-1v.917zM0 7.542v.916h1v-.916zm15 .916h1v-.916h-1zM0 9.375v.917h1v-.917zm16 .917v-.917h-1v.917zm-16 .916v.917h1v-.917zm16 .917v-.917h-1v.917zm-16 .917v.458q0 .25.048.487l.98-.194A1.5 1.5 0 0 1 1 13.5v-.458zm16 .458v-.458h-1v.458q0 .151-.029.293l.981.194Q16 13.75 16 13.5M.421 14.89c.183.272.417.506.69.689l.556-.831a1.5 1.5 0 0 1-.415-.415zm14.469.689c.272-.183.506-.417.689-.69l-.831-.556c-.11.164-.251.305-.415.415l.556.83zm-12.877.373Q2.25 16 2.5 16h.458v-1H2.5q-.151 0-.293-.029zM13.5 16q.25 0 .487-.048l-.194-.98A1.5 1.5 0 0 1 13.5 15h-.458v1zm-9.625 0h.917v-1h-.917zm1.833 0h.917v-1h-.917zm1.834-1v1h.916v-1zm1.833 1h.917v-1h-.917zm1.833 0h.917v-1h-.917zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z"/>
+           </svg>
+        
+      </div>
+      <!-- //this is add post// -->
+
+    <div class="container">
+        <div class="d-flex justify-content-center" >
+            <div class="col-9">
+                    <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary shadow-sm rounded pt-4" data-bs-theme="light">
+                            <div class="container-fluid">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-camera2" viewBox="0 0 16 16">
+                                    <path d="M5 8c0-1.657 2.343-3 4-3V4a4 4 0 0 0-4 4"/>
+                                    <path d="M12.318 3h2.015C15.253 3 16 3.746 16 4.667v6.666c0 .92-.746 1.667-1.667 1.667h-2.015A5.97 5.97 0 0 1 9 14a5.97 5.97 0 0 1-3.318-1H1.667C.747 13 0 12.254 0 11.333V4.667C0 3.747.746 3 1.667 3H2a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1h.682A5.97 5.97 0 0 1 9 2c1.227 0 2.367.368 3.318 1M2 4.5a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0M14 8A5 5 0 1 0 4 8a5 5 0 0 0 10 0"/>
+                                    </svg>
+                                </span>
+                                <a class="navbar-brand" href="home.html" style="margin-left: 5px;">SORA</a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav">
+                                    <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                    <a class="nav-link" onclick="profileClicked()" style="cursor: pointer;">Profile</a>
+                                    </li>
+                                    
+                                </ul>
+                                <!-- this is for non logged in -->
+                                <div id="login-div" class="d-flex justify-content-end w-100 gap-2">
+                                        <button id="login-btn" class="btn btn-outline-success btn-lg" data-bs-toggle="modal" data-bs-target="#loginmodal">Login</button>
+                                        <button id="register-btn" class="btn btn-outline-success btn-lg" data-bs-toggle="modal" data-bs-target="#registermodal">Register</button>
+                                    </div>
+                                </div>
+                                <!-- //this is for non logged in// -->
+                                <!-- this is for logged in -->
+                                <div id="logout-div" class="d-flex justify-content-end w-100 gap-2 align-items-center">
+                                        <img id="nav-img" src="PHOTOS/2.png" alt="" width="30px" height="30px" class="rounded-circle">
+                                        <h5 id="nav-username" style="margin:auto 0px;">titouhwayne</h5>
+                                        <button id="logout-btn" class="btn btn-danger btn-lg" onclick="logout()">Logout</button>
+                                    </div>
+                                </div>
+                            </div>
+                    </nav>
+           </div>
+        </div> 
+    </div>
+    
+    <div id="loader" class="d-flex justify-content-center align-items-center vh-20 mt-2" >
+        <div class="spinner-grow " role="status" style="color: rgb(137, 137, 137);">
+            <span class="visually-hidden" >Loading...</span>
+        </div>
+    </div>
+
+
+
+    <div class="container">
+        <div class="d-flex justify-content-center mt-4">
+            <div class="col-9">
+                <div class="card mt-3 p-3">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                             <div class="d-flex align-items-center">
+                                <img id="header-image" src="" alt="" width="150px" height="150px" class="rounded-circle shadow-sm">
+                                    <div style="margin:auto 20px" id="main-info">
+                                            
+                                    </div>
+                            </div>
+
+                            <div id="sec-info">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div> 
+                 <div class="row mt-5">
+                    <h1><span id="username-profile-tag">...</span>'s Posts</h1>
+                    <hr>
+                 </div>
+                <div class="row" id="user-post">
+                    
+                </div>
+            </div>
+        </div>
+               
+    </div>
+
+   
+
+
+
+
+
+
+
+
+
+    <script src="JS/bootstrap.bundle.min.js"></script>
+     <script src="JS/main.js"></script> 
+</body>
+</html>
